@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 
 function OrdersTable({
   orders,
+  onEdit,
 }) {
 
   const navigate =
@@ -314,11 +315,14 @@ function OrdersTable({
                       </button>
 
                       <button
+                        // onClick={() =>
+                        //   navigate(
+                        //     `/orders/edit/${order.id}`
+                        //   )
+                        // }
                         onClick={() =>
-                          navigate(
-                            `/orders/edit/${order.id}`
-                          )
-                        }
+  onEdit(order)
+}
                         className="
                           w-10
                           h-10
