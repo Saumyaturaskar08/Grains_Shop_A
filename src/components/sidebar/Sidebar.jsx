@@ -165,8 +165,8 @@ function Sidebar({
 
               <div>
 
-                <h1 className="text-white text-2xl font-bold whitespace-nowrap">
-                  Turaskar's
+                <h1 className="text-white text-2 font-bold whitespace-nowrap">
+                  Anaj Bhandar
                 </h1>
 
                 <p className="text-green-200 text-sm whitespace-nowrap">

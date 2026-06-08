@@ -12,6 +12,8 @@ import OrdersTable from "./common/OrdersTable";
 
 import OrderPagination from "./common/OrderPagination";
 
+import EditOrderModal from "./common/EditOrderModal";
+
 import { ordersData } from "./data/ordersData";
 
 function Orders() {
@@ -30,6 +32,12 @@ function Orders() {
 
   const [currentPage, setCurrentPage] =
     useState(1);
+
+    const [openEdit, setOpenEdit] =
+  useState(false);
+
+  const [selectedOrder, setSelectedOrder] =
+  useState(null);
 
   const itemsPerPage = 5;
 
@@ -174,11 +182,15 @@ function Orders() {
       />
 
       {/* TABLE */}
-      <OrdersTable
-        orders={
-          paginatedOrders
-        }
-      />
+  <OrdersTable
+  orders={paginatedOrders}
+  onEdit={(order) => {
+    setSelectedOrder(order);
+    setOpenEdit(true);
+  }}
+/>
+
+
 
       {/* PAGINATION */}
       <OrderPagination
@@ -192,6 +204,14 @@ function Orders() {
           setCurrentPage
         }
       />
+
+    <EditOrderModal
+  isOpen={openEdit}
+  order={selectedOrder}
+  onClose={() =>
+    setOpenEdit(false)
+  }
+/>
 
     </div>
   );
