@@ -144,7 +144,7 @@ function Orders() {
       {/* HEADER */}
       <PageHeader
         title="Orders"
-        subtitle="Manage and track all customer orders"
+        subtitle="Manage and track all the customer orders"
       />
 
       {/* STATS */}
